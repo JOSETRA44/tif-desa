@@ -1,0 +1,551 @@
+\documentclass[12pt, a4paper]{article}
+
+% --- PREAMBLE ---
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{positioning, backgrounds, fit, arrows.meta}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{multicol}
+\usepackage{enumitem}
+\setlist[itemize]{label=--}
+
+\usepackage{titlesec}
+\titleformat*{\section}{\normalsize\bfseries}
+\titleformat*{\subsection}{\normalsize\bfseries}
+\titleformat*{\subsubsection}{\normalsize\bfseries}
+
+\usepackage{xcolor}
+\definecolor{unsa_red}{RGB}{120, 0, 0}
+\definecolor{psy_purple}{RGB}{90, 40, 120}
+\definecolor{alert_red}{RGB}{160, 30, 30}
+% --- Paleta para el mapa bibliometrico nativo (estilo VOSviewer) ---
+\definecolor{cl_clinical}{RGB}{178, 34, 52}   % Cluster I  - Salud mental clinica
+\definecolor{cl_mechan}{RGB}{74, 48, 130}     % Cluster II - Mecanismos de abuso
+\definecolor{cl_social}{RGB}{34, 130, 94}     % Cluster III- Contexto social emergente
+\definecolor{cl_intergen}{RGB}{214, 124, 24}  % Cluster IV - Trauma temprano y familia
+\definecolor{cl_pop}{RGB}{36, 116, 168}       % Cluster V - Poblacion y respuesta social
+\definecolor{cl_core}{RGB}{38, 38, 58}        % Nodo nucleo
+\definecolor{edgegray}{RGB}{120, 120, 140}
+% Panel y marco para la presentacion del mapa bibliometrico
+\definecolor{panelbg}{RGB}{249, 250, 252}
+\definecolor{panelborder}{RGB}{208, 213, 222}
+% Alias sin guion bajo para usar \textcolor en el cuerpo (el _ rompe el modo texto)
+\colorlet{clclin}{cl_clinical}
+\colorlet{clmech}{cl_mechan}
+\colorlet{clsoc}{cl_social}
+\colorlet{clinter}{cl_intergen}
+\colorlet{clpop}{cl_pop}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=black,
+    urlcolor=blue,
+    pdftitle={Violencia Psicologica y Salud Mental - TIF Ecologia},
+}
+
+\begin{document}
+
+% ============================================================
+%  PORTADA
+% ============================================================
+\begin{titlepage}
+    \centering
+    \vspace*{0.2cm}
+
+    {\Large \textbf{UNIVERSIDAD NACIONAL DE SAN AGUST\'IN DE AREQUIPA}} \\[0.2cm]
+    {\large \textbf{FACULTAD DE ECONOM\'IA}} \\[0.1cm]
+    {\large \textbf{ESCUELA PROFESIONAL DE ECONOM\'IA}} \\[0.25cm]
+
+    \includegraphics[width=0.20\textwidth]{logo_unsa.png} \\[0.3cm]
+
+    {\small \textit{Trabajo de Investigaci\'on Formativa}} \\[0.2cm]
+    {\large \textbf{``VIOLENCIA PSICOL\'OGICA EN LAS RELACIONES}}\\[0.1cm]
+    {\large \textbf{INTERPERSONALES Y SU IMPACTO EN LA SALUD MENTAL''}} \\[0.4cm]
+
+    \begin{flushleft}
+        \textbf{CURSO:} DESARROLLO EMOCIONAL, GESTIÓN DE CONFLICTOS Y LIDERAZGO \\[0.2cm]
+        \textbf{DOCENTE:} Kelly Giuliana Orbegoso Paredes \\[0.2cm]
+        \textbf{SEMESTRE:} 2026-A \\[0.2cm]
+        \textbf{FECHA:} 22 de julio de 2026 \\[0.2cm]
+        \textbf{AULA:} 40.1-106 / Aula 106 ``A'' \\[0.25cm]
+        \textbf{INTEGRANTES:}
+        \begin{itemize}
+            \item Callo Cama, Franklin
+            \item Capia Condori, Rodrigo Anderson
+            \item Cutipa Coaquira, Christian Deyve
+            \item Huanaco Mu\~{n}oz, Jose Gabriel
+            \item Huanca Cayo, Salma Yuliet
+        \end{itemize}
+    \end{flushleft}
+
+    \vfill
+    {\large Arequipa -- Per\'u} \\[0.1cm]
+    {\large 2026}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ============================================================
+\section{Introducci\'on}
+% ============================================================
+
+La violencia psicol\'ogica en las relaciones interpersonales es un problema de salud p\'ublica. Hirigoyen (1999) la describe como un maltrato que ``\textit{opera mediante una desestabilizaci\'on psicol\'ogica progresiva y frecuentemente invisible}'' (p.~12): mediante la manipulaci\'on, la coerci\'on y el control, la autoestima de la v\'ictima se deteriora poco a poco. La Organizaci\'on Mundial de la Salud (OMS, 2022) considera la salud mental un derecho humano, y advierte que su deterioro aumenta el riesgo de trastornos psiqui\'atricos. De ah\'i el inter\'es por examinar c\'omo se relacionan ambas variables.
+
+En el Per\'u, la violencia psicol\'ogica es la forma de agresi\'on m\'as reportada (INEI, 2023). Sus efectos exceden lo cl\'inico. En lo econ\'omico, el deterioro emocional reduce el rendimiento acad\'emico y laboral, y traslada costos a los servicios de salud. En lo social, normaliza el maltrato dentro de la pareja y erosiona la confianza entre las personas. Y en un sentido ambiental amplio, degrada el entorno relacional que constituye el primer espacio seguro de cualquier individuo.
+
+Este trabajo examina el impacto de la violencia psicol\'ogica, con \'enfasis en la manipulaci\'on y el control, desde las perspectivas econ\'omica, social y ambiental. Los objetivos espec\'ificos son evaluar la literatura cient\'ifica disponible y aplicar herramientas bibliom\'etricas para medir su relevancia, calidad y tendencias. Van Eck y Waltman (2010), desarrolladores de VOSviewer, se\~{n}alan que el an\'alisis bibliom\'etrico sirve para ordenar grandes vol\'umenes de literatura y visualizar sus autores centrales, sus interacciones y sus vac\'ios.
+
+El informe se organiza en cinco apartados: marco te\'orico, metodolog\'ia, resultados, discusi\'on y conclusiones con recomendaciones.
+
+% ============================================================
+\section{Marco Te\'orico}
+% ============================================================
+
+\subsection{Definici\'on de Violencia Psicol\'ogica}
+
+La violencia psicol\'ogica es el conjunto de acciones, omisiones o comportamientos sistem\'aticos que atentan contra la estabilidad emocional, la integridad ps\'iquica y el autoconcepto de una persona. Seg\'un la Universidad Aut\'onoma de San Luis Potos\'i [UASLP] (s.f.), se manifiesta en actos que degradan o controlan las acciones, creencias y decisiones de otro; la v\'ictima queda en un estado de indefensi\'on e inseguridad, con un da\~{n}o emocional que perdura.
+
+A diferencia de la violencia f\'isica, la agresi\'on psicol\'ogica opera mediante mecanismos sutiles y por eso cuesta detectarla. O'Leary (1999) fue uno de los primeros en sostener que el abuso psicol\'ogico merece la misma atenci\'on que la violencia f\'isica dentro del campo de la violencia dom\'estica, porque sus consecuencias son igual de graves aunque menos visibles. Walker (1984) advierte que no se trata de conflictos puntuales, sino de una din\'amica de poder en la que el agresor busca anular la autonom\'ia de la v\'ictima. Es, en ese sentido, una forma de abuso estructural que erosiona la identidad (Corsi, 2010).
+
+\subsection{Mecanismos y Tipos de Abuso Psicol\'ogico}
+
+\subsubsection{Control Coercitivo}
+
+Stark (2019) define el control coercitivo como ``\textit{una conducta calculada y sostenida que priva a las v\'ictimas de sus derechos y libertades}'' (p.~81, trad. propia). Al despojar a la v\'ictima de sus recursos y de su autonom\'ia, la relaci\'on se convierte en un espacio de confinamiento emocional aun cuando no haya golpes. Lo dif\'icil del mecanismo es que act\'ua de forma continua y acumulativa, y por eso rara vez se reconoce mientras est\'a ocurriendo. Con 384 citas en Scopus, el trabajo de Stark es el m\'as influyente de este subcampo.
+
+\subsubsection{Gaslighting}
+
+El gaslighting es un proceso de manipulaci\'on en el que el agresor distorsiona la realidad de forma deliberada para que la v\'ictima dude de su percepci\'on, su memoria y su salud mental. Bhatti et al. (2023) desarrollaron y validaron el \textit{Victim Gaslighting Questionnaire} (VGQ), uno de los primeros instrumentos psicom\'etricos que mide este constructo, lo que respalda tratarlo como una dimensi\'on propia del abuso psicol\'ogico. Sus efectos sobre el bienestar son directos: quienes lo han vivido reportan mayor necesidad de apoyo social para recuperar la confianza en su propio juicio, y la autocompasi\'on funciona como factor protector en ese proceso (Ciabatti, 2025).
+
+\subsubsection{Invalidaci\'on y Menosprecio}
+
+Aqu\'i entran la humillaci\'on p\'ublica y privada, la cr\'itica destructiva constante y el aislamiento social. Todas apuntan a fragmentar la red de apoyo de la v\'ictima y la dejan m\'as expuesta (UASLP, s.f.). Sackett y Saunders (1999) documentaron que las distintas formas de abuso psicol\'ogico (ridiculizaci\'on, aislamiento, amenazas) da\~{n}an la salud mental en grados distintos: la dominaci\'on y la denigraci\'on fueron las que se asociaron con mayor fuerza al estr\'es psicol\'ogico severo.
+
+\subsubsection{V\'inculo Traum\'atico}
+
+En el v\'inculo traum\'atico la v\'ictima desarrolla un apego intenso y parad\'ojico hacia el agresor, sostenido por ciclos alternos de maltrato y refuerzo positivo intermitente. No es una decisi\'on razonada: es una respuesta adaptativa al peligro cr\'onico. El cerebro aprende a asociar el alivio del miedo, que llega cuando el agresor se arrepiente o se muestra afectuoso, con una sensaci\'on de seguridad, y esa asociaci\'on alimenta la dependencia.
+
+Effiong, Ibeagha e Iorfa (2022) comprobaron que la empat\'ia afectiva y cognitiva de la v\'ictima intensifica ese v\'inculo. El resultado es contraintuitivo: las personas m\'as emp\'aticas permanecen con mayor facilidad en relaciones abusivas, porque tienden a minimizar el da\~{n}o que reciben y a atender primero el sufrimiento que perciben en el agresor. Para la cl\'inica esto cambia el diagn\'ostico. La permanencia deja de leerse como debilidad de car\'acter y pasa a entenderse como el efecto esperable de ciertos rasgos de personalidad puestos en contacto con una din\'amica de abuso.
+
+\subsection{Modelo Explicativo: Ciclo de la Violencia}
+
+Para entender por qu\'e es dif\'icil abandonar una relaci\'on con violencia psicol\'ogica, Walker (1984) propone el modelo del ``Ciclo de la Violencia''. Seg\'un esta autora, el patr\'on sigue tres fases que se repiten: ``\textit{el ciclo del maltrato comprende tres fases diferenciadas que var\'ian en duraci\'on e intensidad}'' (Walker, 1984, p.~55, trad. propia). Estas fases son:
+
+\begin{itemize}
+    \item \textbf{Fase de acumulaci\'on de tensi\'on:} Incremento de roces y hostilidad. La v\'ictima cede progresivamente para evitar la escalada del conflicto.
+    \item \textbf{Fase de explosi\'on:} El abuso psicol\'ogico alcanza su mayor intensidad.
+    \item \textbf{Fase de ``luna de miel'':} El agresor pide perd\'on y se muestra cari\~{n}oso, generando confusi\'on y ambivalencia que dificulta la ruptura de la relaci\'on.
+\end{itemize}
+
+El modelo explica que la v\'ictima permanezca en la relaci\'on por efecto del propio ciclo, que enturbia su lectura de la situaci\'on y refuerza la dependencia emocional, y no por falta de voluntad.
+
+\subsection{Factores de Riesgo}
+
+\subsubsection{Factores Psicol\'ogicos en las V\'ictimas}
+
+La vulnerabilidad a la violencia psicol\'ogica se asocia con la baja autoestima, los estilos de apego inseguro y los antecedentes de trauma. Arslan (2016) encontr\'o que el maltrato psicol\'ogico en adolescentes predice problemas emocionales y conductuales, y que la autoestima y la resiliencia median ese v\'inculo. Widom et al. (2018) mostraron que el estilo de apego adulto media, a su vez, la relaci\'on entre el maltrato sufrido en la infancia y la salud en la adultez.
+
+\subsubsection{Factores Contextuales y Socioecon\'omicos}
+
+La desigualdad econ\'omica y el acceso limitado a recursos aumentan la vulnerabilidad. Gibbs et al. (2018), en asentamientos urbanos informales de Sud\'africa, hallaron que la pobreza, los trastornos mentales, el uso de sustancias y los desequilibrios de poder de g\'enero se asocian de forma significativa con la violencia de pareja. El contexto socioecon\'omico opera, entonces, como un factor estructural y no como un simple tel\'on de fondo.
+
+\subsubsection{Transmisi\'on Intergeneracional}
+
+El mejor predictor individual de la vulnerabilidad a la violencia psicol\'ogica es haber estado expuesto a violencia en la infancia. Haberla presenciado o sufrido en el hogar durante la ni\~{n}ez duplica el riesgo de sufrirla o ejercerla en la pareja adulta. Widom et al. (2018) identificaron el mecanismo: el estilo de apego adulto media entre el maltrato infantil y la salud posterior, y es la v\'ia por la que el trauma temprano se traslada a los v\'inculos de la adultez. En el Per\'u el patr\'on se repite. Con datos de la Encuesta Demogr\'afica y de Salud Familiar (ENDES), Bar\'on-Lozada et al. (2022) hallaron que las mujeres que presenciaron violencia interparental en la ni\~{n}ez tienen una probabilidad significativamente mayor de sufrir violencia de pareja de adultas. El ciclo intergeneracional existe y solo se corta con prevenci\'on temprana.
+
+\subsection{Consecuencias Neurobiol\'ogicas del Abuso Psicol\'ogico}
+
+En la \'ultima d\'ecada la neurociencia ha aportado evidencia sobre el da\~{n}o f\'isico que deja el abuso psicol\'ogico. Daugherty et al. (2024) propusieron el modelo \textit{Neuro-IPVAW}, que ordena cinco mecanismos causales por los que la violencia de pareja produce alteraciones neuropsicol\'ogicas y cerebrales:
+
+\begin{itemize}
+    \item \textbf{Elevaci\'on cr\'onica de cortisol:} La exposici\'on prolongada al estr\'es activa el eje hipotal\'amico-hipofisario-adrenal (HHA) y eleva el cortisol hasta niveles que causan muerte neuronal en estructuras con alta densidad de receptores glucocorticoides, sobre todo el hipocampo. El resultado es un deterioro de la memoria verbal y expl\'icita.
+    \item \textbf{Psicopatolog\'ia derivada:} El abuso sostenido produce TEPT, depresi\'on y ansiedad, que a su vez retroalimentan las alteraciones neurobiol\'ogicas.
+    \item \textbf{Lesi\'on cerebral traum\'atica:} Presente especialmente cuando el abuso psicol\'ogico coexiste con violencia f\'isica.
+    \item \textbf{Da\~{n}o hip\'oxido/isqu\'emico:} Por situaciones de estrangulamiento o asfixia que reducen el aporte de ox\'igeno al cerebro.
+    \item \textbf{Condiciones m\'edicas asociadas:} Como la fibromialgia, que generan secuelas neuropsicol\'ogicas adicionales.
+\end{itemize}
+
+Seg\'un Daugherty et al. (2024), ``\textit{las secuelas neuropsicol\'ogicas de la violencia de pareja \'{\i}ntima no son meramente psicol\'ogicas, sino que reflejan cambios estructurales medibles en el sistema nervioso central}'' (p.~8, trad. propia). Las lesiones funcionales que deja el abuso pueden persistir a\~{n}os despu\'es de que este cesa. Van der Kolk (2014), tras d\'ecadas de investigaci\'on cl\'inica sobre trauma, document\'o que el trauma psicol\'ogico cr\'onico queda inscrito en el cuerpo y el cerebro, y altera de forma duradera los circuitos de memoria, amenaza y regulaci\'on afectiva. Ese sustrato explica por qu\'e muchas v\'ictimas siguen teniendo problemas de memoria, concentraci\'on y control emocional despu\'es de dejar la relaci\'on. Cualquier protocolo cl\'inico o legal de atenci\'on deber\'ia partir de ese hecho.
+
+% ============================================================
+\section{Metodolog\'ia}
+% ============================================================
+
+\subsection{Dise\~{n}o de la Investigaci\'on}
+
+El trabajo es una revisi\'on bibliom\'etrica con an\'alisis documental. Se us\'o Scopus (Elsevier), una de las bases m\'as completas en ciencias sociales y de la salud, para mapear el estado del conocimiento sobre violencia psicol\'ogica y salud mental. Para ganar perspectiva temporal y geogr\'afica, los resultados se contrastaron con el an\'alisis bibliom\'etrico global de Huang et al.\ (2024), que sistematiza 4{,}387 publicaciones sobre violencia psicol\'ogica indexadas en \textit{Web of Science} (WOS) entre 2003 y 2022 con VOSviewer, CiteSpace y Scimago Graphica.
+
+\subsection{Estrategia de B\'usqueda}
+
+Las b\'usquedas se realizaron en junio de 2026 mediante consultas booleanas con los operadores \texttt{TITLE-ABS-KEY}, filtrando por a\~{n}o de publicaci\'on ($\geq$ 2015) y ordenando los resultados por n\'umero de citas (\textit{citedby-count}) para identificar la literatura m\'as influyente. Los descriptores utilizados y los vol\'umenes obtenidos se presentan en la Tabla~\ref{tab:busqueda}.
+
+\begin{table}[H]
+    \centering
+    \caption{Estrategia de b\'usqueda y volumen de publicaciones en Scopus}
+    \label{tab:busqueda}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}lcc@{}}
+        \toprule
+        \textbf{Categor\'ia tem\'atica} & \textbf{Descriptores principales} & \textbf{Total en Scopus} \\
+        \midrule
+        Violencia psicol\'ogica y salud mental & \textit{psychological violence, mental health} & 6{,}039 \\
+        Violencia de pareja \'intima y depresi\'on/TEPT & \textit{intimate partner violence, depression, PTSD} & 2{,}771 \\
+        Abuso emocional y autoestima & \textit{emotional abuse, self-esteem, identity} & 1{,}185 \\
+        Violencia en noviazgo, j\'ovenes universitarios & \textit{dating violence, university students, mental health} & 352 \\
+        VPI en Am\'erica Latina/Per\'u & \textit{intimate partner violence, Latin America, Peru} & 214 \\
+        Control coercitivo & \textit{coercive control, domestic violence} & 82 \\
+        Consecuencias neurobiol\'ogicas VPI & \textit{intimate partner violence, neuropsychological, brain} & 58 \\
+        V\'inculo traum\'atico & \textit{trauma bonding, intimate partner violence} & 43 \\
+        Gaslighting y abuso psicol\'ogico & \textit{gaslighting, psychological abuse} & 21 \\
+        Bibliometr\'ia sobre violencia dom\'estica & \textit{bibliometric analysis, domestic violence} & 4 \\
+        \bottomrule
+    \end{tabular}%
+    }
+\end{table}
+
+\subsection{Criterios de Selecci\'on}
+
+Se priorizaron art\'iculos publicados en revistas indexadas, con un m\'inimo de 10 citas y con disponibilidad de resumen en ingl\'es o espa\~{n}ol. Se excluyeron estudios de caso \'unico, tesis no publicadas y art\'iculos de divulgaci\'on sin revisi\'on por pares.
+
+% ============================================================
+\section{Resultados}
+% ============================================================
+
+\subsection{Panorama Bibliom\'etrico}
+
+Scopus devuelve un cuerpo de investigaci\'on amplio pero muy desigual. El bloque mayor es la intersecci\'on entre violencia psicol\'ogica y salud mental, con 6,039 registros. En el otro extremo, el \textit{gaslighting} tiene 21 registros y la bibliometr\'ia espec\'ifica sobre violencia dom\'estica apenas 4. La distancia entre ambos extremos es, en s\'i misma, el primer hallazgo (Figura~\ref{fig:scopus}).
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            xbar,
+            ytick={1,2,3,4,5,6,7},
+            yticklabels={
+                {Bibliometr\'ia VD},
+                {Gaslighting},
+                {Control coercitivo},
+                {Violencia noviazgo},
+                {Abuso emocional},
+                {VPI y TEPT/depresi\'on},
+                {VP y Salud mental}
+            },
+            y tick label style={font=\small},
+            xlabel={N.\textordmasculine{} de publicaciones en Scopus},
+            xmin=0,
+            nodes near coords,
+            nodes near coords align={horizontal},
+            every node near coord/.append style={font=\small},
+            bar width=10pt,
+            width=0.92\textwidth,
+            height=7.5cm,
+            title={Volumen de publicaciones por categor\'ia tem\'atica (Scopus, junio 2026)},
+            title style={font=\small},
+            ymin=0, ymax=8,
+        ]
+        \addplot[draw=psy_purple!70!black, fill=psy_purple!60] coordinates {
+            (4,    1)
+            (21,   2)
+            (82,   3)
+            (352,  4)
+            (1185, 5)
+            (2771, 6)
+            (6039, 7)
+        };
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Distribuci\'on del volumen de publicaciones por subcategor\'ia tem\'atica en Scopus (junio 2026). VP = Violencia Psicol\'ogica; VPI = Violencia de Pareja \'Intima; VD = Violencia Dom\'estica; TEPT = Trastorno de Estr\'es Postraum\'atico; Neuro VPI = consecuencias neurobiol\'ogicas de la VPI.}
+    \label{fig:scopus}
+\end{figure}
+
+Entre los autores m\'as influyentes identificados destacan Kessler et al. (2017) con 1,388 citas en el estudio del TEPT asociado a trauma en encuestas globales de la OMS, Bacchus et al. (2018) con 394 citas en revisi\'on sistem\'atica sobre VPI y salud, y Stark (2019) con 384 citas en control coercitivo. Las revistas con mayor presencia en los resultados fueron \textit{Violence and Victims}, \textit{Journal of Interpersonal Violence}, \textit{Violence Against Women} y \textit{Trauma, Violence and Abuse}, hallazgo coherente con el an\'alisis global de Huang et al. (2024), quienes confirman al \textit{Journal of Interpersonal Violence} (286 art\'iculos, IF~=~2.5) y a \textit{Child Abuse \& Neglect} (346 art\'iculos, IF~=~4.8) como las revistas m\'as productivas del campo en WOS. La Tabla~\ref{tab:revistas} presenta las cinco principales revistas por volumen de publicaci\'on.
+
+\begin{table}[H]
+    \centering
+    \caption{Top 5 revistas cient\'ificas por volumen de publicaciones sobre violencia psicol\'ogica (WOS, 2003--2022)}
+    \label{tab:revistas}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}rlccc@{}}
+        \toprule
+        \textbf{Rango} & \textbf{Revista} & \textbf{Publicaciones} & \textbf{Total de citas} & \textbf{Factor de impacto} \\
+        \midrule
+        1 & \textit{Child Abuse \& Neglect}           & 346 & 12{,}035 & 4.8  \\
+        2 & \textit{Journal of Interpersonal Violence} & 286 & 5{,}231  & 2.5  \\
+        3 & \textit{Journal of Family Violence}        & 102 & 2{,}104  & 3.8  \\
+        4 & \textit{Journal of Affective Disorders}    & 82  & 3{,}913  & 6.6  \\
+        5 & \textit{Psychiatry Research}               & 62  & 2{,}131  & 11.3 \\
+        \bottomrule
+    \end{tabular}%
+    }
+    \\[0.4em]
+    {\footnotesize \textit{Nota:} Datos tomados de Huang et al. (2024). WOS = \textit{Web of Science}; IF = Factor de impacto.}
+\end{table}
+
+\subsection{Tendencia Temporal y Distribuci\'on Geogr\'afica}
+
+La producci\'on cient\'ifica sobre violencia psicol\'ogica ha experimentado un crecimiento sostenido durante las \'ultimas dos d\'ecadas. Bas\'andose en 4{,}387 publicaciones indexadas en WOS entre 2003 y 2022, Huang et al. (2024) identificaron tres fases diferenciadas: una etapa fundacional de baja producci\'on (2003--2005), una fase de crecimiento progresivo (2006--2017) y un per\'iodo de alta intensidad investigativa (2018--2022), con un pico en 2021. La Figura~\ref{fig:temporal} ilustra esta evoluci\'on anual aproximada.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            ybar,
+            bar width=7pt,
+            xtick={1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20},
+            xticklabels={2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022},
+            x tick label style={rotate=50, anchor=east, font=\small},
+            ylabel={N.\textordmasculine{} de publicaciones (aprox.)},
+            ymin=0, ymax=460,
+            width=0.95\textwidth,
+            height=6cm,
+            title={Evoluci\'on anual de publicaciones sobre violencia psicol\'ogica (WOS, 2003--2022)},
+            title style={font=\small},
+            xmin=0, xmax=21,
+        ]
+        \addplot[draw=psy_purple!70!black, fill=psy_purple!55] coordinates {
+            (1,75)(2,85)(3,95)(4,120)(5,140)(6,155)
+            (7,165)(8,175)(9,185)(10,195)(11,205)(12,215)
+            (13,235)(14,250)(15,265)(16,305)(17,340)(18,365)
+            (19,405)(20,365)
+        };
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Tendencia temporal aproximada de publicaciones sobre violencia psicol\'ogica en \textit{Web of Science} (2003--2022). Valores aproximados a partir de la descripci\'on cualitativa de Huang et al. (2024); total reportado = 4{,}387 publicaciones.}
+    \label{fig:temporal}
+\end{figure}
+
+La aceleraci\'on desde 2018 coincide con el reconocimiento institucional de la violencia psicol\'ogica como problema de salud p\'ublica, empujado por pol\'iticas internacionales y por una mayor presencia del tema en los medios.
+
+En lo geogr\'afico, Estados Unidos concentra el 42.4\% de la producci\'on total (1{,}860 publicaciones). Inglaterra lo sigue de lejos en volumen, pero tiene el promedio de citas por art\'iculo m\'as alto (39.58). Am\'erica Latina aparece sobre todo a trav\'es de Brasil (144 publicaciones, 3.28\%), junto a Espa\~{n}a (219 publicaciones, 4.99\%). La Tabla~\ref{tab:paises} detalla la distribuci\'on por pa\'is.
+
+\begin{table}[H]
+    \centering
+    \caption{Distribuci\'on geogr\'afica de publicaciones sobre violencia psicol\'ogica (WOS, 2003--2022)}
+    \label{tab:paises}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}rlcccr@{}}
+        \toprule
+        \textbf{Rango} & \textbf{Pa\'is} & \textbf{Publicaciones} & \textbf{Total de citas} & \textbf{Citas/art.} & \textbf{\% del total} \\
+        \midrule
+        1  & Estados Unidos & 1{,}860 & 65{,}217 & 35.06 & 42.40\% \\
+        2  & Inglaterra     & 433     & 17{,}139 & 39.58 & 9.87\%  \\
+        3  & Canad\'a       & 396     & 12{,}718 & 32.12 & 9.03\%  \\
+        4  & China          & 311     & 4{,}718  & 15.17 & 7.09\%  \\
+        5  & Australia      & 253     & 8{,}054  & 31.83 & 5.77\%  \\
+        6  & Espa\~{n}a     & 219     & 3{,}736  & 17.06 & 4.99\%  \\
+        7  & Alemania       & 209     & 6{,}867  & 32.86 & 4.76\%  \\
+        8  & Turqu\'ia      & 173     & 3{,}106  & 17.95 & 3.94\%  \\
+        9  & Brasil         & 144     & 3{,}083  & 21.41 & 3.28\%  \\
+        10 & Italia         & 141     & 3{,}746  & 26.57 & 3.21\%  \\
+        \bottomrule
+    \end{tabular}%
+    }
+    \\[0.4em]
+    {\footnotesize \textit{Nota:} Datos tomados de Huang et al. (2024). Am\'erica Latina representada por Brasil (rango~9) y Espa\~{n}a (rango~6).}
+\end{table}
+
+La concentraci\'on en pa\'ises anglosajones de altos ingresos deja ver la brecha con claridad: el Per\'u y el resto de los pa\'ises andinos son casi invisibles en la literatura indexada sobre violencia psicol\'ogica, pese a tener \'indices de prevalencia altos.
+
+\subsection{Red de Co-ocurrencia de T\'erminos Clave (Mapa Bibliom\'etrico)}
+
+El an\'alisis de co-ocurrencia de t\'erminos sirve para identificar las estructuras conceptuales dominantes de un campo y los puentes entre ellas. La Figura~\ref{fig:red} presenta una red construida a partir de consultas program\'aticas a la API de Scopus (junio de 2026). El procedimiento fue este: se defini\'o un corpus tem\'atico de violencia de pareja y psicol\'ogica, se seleccionaron 30 t\'erminos agrupados en cinco dominios conceptuales y, mediante consultas de conteo, se obtuvo la frecuencia de cada t\'ermino dentro del corpus y la matriz completa de co-ocurrencias por pares (435 combinaciones). El tama\~{n}o de cada nodo es proporcional a su frecuencia. Las aristas se ponderaron por la \emph{fuerza de asociaci\'on} ($AS_{ij} = c_{ij}/(f_i \cdot f_j)$), la misma normalizaci\'on que usa VOSviewer, y se conservaron los 130 v\'inculos m\'as significativos. La disposici\'on espacial proviene de un algoritmo de fuerzas dirigidas (Fruchterman--Reingold): los t\'erminos muy asociados se atraen y los poco relacionados se repelen. El diagrama es vectorial y nativo en \TeX, de modo que no pierde nitidez al ampliarlo.
+
+\begin{figure}[H]
+    \centering
+    % --- Leyenda de cl\'usteres en caja con marco ---
+    {\setlength{\fboxsep}{7pt}%
+     \fcolorbox{panelborder}{white}{%
+       \footnotesize
+       \renewcommand{\arraystretch}{1.25}%
+       \begin{tabular}{@{}r@{\,}l@{\hspace{1.6em}}r@{\,}l@{}}
+         \multicolumn{4}{@{}l}{\textbf{Cl\'usteres tem\'aticos}}\\[3pt]
+         \textcolor{clclin}{\rule{0.9em}{0.9em}} & Salud mental y secuelas cl\'inicas &
+         \textcolor{clmech}{\rule{0.9em}{0.9em}} & Mecanismos y formas de abuso \\
+         \textcolor{clsoc}{\rule{0.9em}{0.9em}} & Tipos de violencia &
+         \textcolor{clinter}{\rule{0.9em}{0.9em}} & Trauma temprano y familia \\
+         \textcolor{clpop}{\rule{0.9em}{0.9em}} & Poblaci\'on y respuesta social & &
+       \end{tabular}%
+     }}\\[10pt]
+    % --- Panel enmarcado que contiene el mapa ---
+    {\setlength{\fboxsep}{12pt}%
+     \fcolorbox{panelborder}{panelbg}{%
+       \resizebox{0.95\textwidth}{!}{\input{red_telarana}}%
+     }}
+    \caption{Mapa bibliom\'etrico de co-ocurrencia de t\'erminos sobre violencia psicol\'ogica y de pareja, generado con datos reales de la API de Scopus (junio 2026): red de 30 t\'erminos y 130 v\'inculos. El tama\~{n}o de cada nodo es proporcional a su frecuencia dentro del corpus tem\'atico; el grosor y la opacidad de las aristas, a la fuerza de asociaci\'on entre los t\'erminos. La posici\'on espacial resulta de un algoritmo de fuerzas dirigidas (Fruchterman--Reingold), por lo que la cercan\'ia entre nodos refleja afinidad tem\'atica. Los colores distinguen cinco cl\'usteres. Diagrama vectorial nativo (TikZ).}
+    \label{fig:red}
+\end{figure}
+
+La red se organiza en cinco cl\'usteres densamente interconectados. El \textbf{Cl\'uster~I: Salud mental y secuelas cl\'inicas} (granate) es el de mayor masa cl\'inica e integra trauma (9{,}242), estr\'es (9{,}163), depresi\'on (8{,}818), uso de sustancias (8{,}760), ansiedad (5{,}245), TEPT (4{,}245), suicidio (3{,}824) y autoestima (1{,}106). El \textbf{Cl\'uster~II: Mecanismos y formas de abuso} (morado) agrupa el abuso emocional (10{,}947), el abuso psicol\'ogico (2{,}275), el acecho (780), el control coercitivo (734), la conducta controladora (721), el abuso verbal (445) y el \textit{gaslighting} (96). El \textbf{Cl\'uster~III: Tipos de violencia} (verde) concentra los grandes ejes nominales del campo: violencia dom\'estica (34{,}169), VPI (24{,}314), violencia de g\'enero (9{,}924), violencia en el noviazgo (3{,}237) y feminicidio (926). El \textbf{Cl\'uster~IV: Trauma temprano y familia} (naranja) re\'une el maltrato infantil (9{,}712), el abuso sexual (8{,}927), la parentalidad (6{,}003) y la adversidad en la infancia (3{,}101). Finalmente, el \textbf{Cl\'uster~V: Poblaci\'on y respuesta social} (azul) abarca mujeres (32{,}597), adolescentes (15{,}813), apoyo social (3{,}456), universitarios (1{,}696), b\'usqueda de ayuda (1{,}621) y ciberviolencia (401).
+
+Lo que m\'as informa, sin embargo, no son los nodos sino las aristas. Las dos m\'as densas de la red unen TEPT con estr\'es (4{,}035 co-ocurrencias) y depresi\'on con ansiedad (3{,}812), se\~{n}al de que las secuelas en salud mental se investigan como un s\'indrome integrado y no por separado. Un segundo puente, el que conecta abuso emocional con adversidad en la infancia (1{,}988), une el cl\'uster de mecanismos con el de trauma temprano y da respaldo emp\'irico a la hip\'otesis de la transmisi\'on intergeneracional. En la periferia aparece un micro-cl\'uster de control coercitivo: control coercitivo, \textit{gaslighting}, conducta controladora y acecho tienen la mayor fuerza de asociaci\'on relativa a pesar de su baja frecuencia absoluta, lo que corresponde a un frente de investigaci\'on especializado y todav\'ia joven. El eje digital que enlaza violencia en el noviazgo, ciberviolencia y universitarios ocupa una posici\'on parecida y marca la frontera m\'as reciente del campo. La VPI y el t\'ermino mujeres, en cambio, funcionan como \emph{hubs} globales que atraviesan los cinco cl\'usteres, y el v\'inculo entre ambos llega a 13{,}866 co-ocurrencias. La distancia entre esos hubs y un nodo como el del \textit{gaslighting}, con 96 apariciones, mide de forma bastante literal qu\'e parte del conocimiento ya est\'a consolidada y cu\'al sigue abierta.
+
+\subsection{Impacto de la Violencia Psicol\'ogica en la Salud Mental}
+
+La literatura revisada coincide en que la violencia psicol\'ogica deja secuelas graves y en varios planos a la vez. Dye (2020) muestra que el abuso emocional resulta, a largo plazo, al menos tan da\~{n}ino como el abuso f\'isico o sexual, lo que pone en duda la jerarqu\'ia social que resta importancia al maltrato sin golpes.
+
+Kessler et al. (2017), con las Encuestas Mundiales de Salud Mental de la OMS aplicadas en 24 pa\'ises, constataron que la exposici\'on a eventos traum\'aticos, la violencia de pareja entre ellos, se asocia de forma significativa con el Trastorno de Estr\'es Postraum\'atico (TEPT). El patr\'on se repite entre pa\'ises muy distintos entre s\'i.
+
+Potter et al. (2021), en el estudio multic\'entrico de la OMS, encontraron que cada categor\'ia de violencia de pareja, incluida la emocional y psicol\'ogica, produce un perfil de da\~{n}o distinto, y que las formas combinadas son las m\'as graves. La revisi\'on sistem\'atica de Bacchus et al. (2018) estableci\'o que la VPI reciente se asocia con mayor probabilidad de depresi\'on, ansiedad, TEPT, ideaci\'on suicida y deterioro de la salud f\'isica.
+
+Pico-Alfonso et al. (2006) documentaron c\'omo la violencia psicol\'ogica de pareja afecta la salud mental de las mujeres a trav\'es de s\'intomas depresivos, TEPT, ansiedad estado y conducta suicida. El valor del estudio est\'a en que desagrega los efectos por tipo de violencia: el da\~{n}o psicol\'ogico alcanza significaci\'on cl\'inica sin que medie contacto f\'isico alguno.
+
+La evidencia psicol\'ogica y la neurobiol\'ogica apuntan en la misma direcci\'on. Daugherty et al. (2024) resumen que la exposici\'on cr\'onica al abuso psicol\'ogico altera el eje HHA, mantiene el cortisol elevado y reduce el volumen del hipocampo, con efectos directos sobre la memoria y la regulaci\'on emocional. Ah\'i est\'a la raz\'on de que el da\~{n}o siga presente cuando el abuso ya termin\'o, y de que la recuperaci\'on exija terapias que atiendan lo neurobiol\'ogico adem\'as de lo psicol\'ogico y lo social.
+
+\subsection{Dimensi\'on Econ\'omica}
+
+Peterson et al. (2018) calcularon la carga econ\'omica vital\'icia de la violencia de pareja entre adultos de los Estados Unidos y llegaron a m\'as de 3,6 billones de d\'olares en p\'erdidas de salud, p\'erdidas de productividad y costos de servicios de bienestar. La VPI es, adem\'as de un problema cl\'inico, una carga estructural para los sistemas de salud y la econom\'ia.
+
+En lo laboral, la violencia interpersonal sufrida en la adultez reduce la satisfacci\'on laboral y la productividad de las mujeres v\'ictimas, y el mecanismo que explica la mayor parte de ese efecto es el deterioro de la salud mental (Banyard et al., 2011). En la universidad ocurre algo equivalente: Wood (2020) hall\'o que la VPI deteriora de forma significativa el desempe\~{n}o acad\'emico y la salud mental de las estudiantes, y Brewer et al. (2018), con una muestra nacional de universitarios, encontraron efectos simult\'aneos sobre la salud, la sexualidad y el rendimiento acad\'emico. Son hallazgos que hablan directamente del tipo de poblaci\'on que estudia en universidades peruanas como la UNSA.
+
+\subsection{Dimensi\'on Social: Violencia en J\'ovenes y Entornos Digitales}
+
+La violencia psicol\'ogica tambi\'en se ha trasladado al entorno digital. Marganski y Melander (2018) documentaron que la victimizaci\'on por violencia de pareja ocurre en el ciberespacio y en el mundo presencial a la vez, y que la agresi\'on en l\'inea prolonga el control y la intimidaci\'on por otros medios. El riesgo es mayor entre j\'ovenes universitarios, que viven buena parte de su vida relacional en plataformas digitales.
+
+Que el maltrato se vuelva parte esperable de una relaci\'on juvenil es, en s\'i mismo, un factor de riesgo. La Revista CNEIP (2025) analiz\'o los factores individuales que predicen la ciberviolencia de pareja en j\'ovenes universitarios latinoamericanos y sus resultados apuntan a la prevenci\'on dentro de la educaci\'on superior de la regi\'on.
+
+Osorio Guzm\'an et al. (2021) hicieron un estudio intercultural sobre abuso en relaciones de pareja de j\'ovenes universitarios en Argentina, Chile, M\'exico y Per\'u. Encontraron abuso psicol\'ogico en las cuatro muestras nacionales, con diferencias de intensidad y frecuencia seg\'un el pa\'is, y verificaron que es la forma de violencia de pareja m\'as prevalente en esta poblaci\'on, por encima del abuso f\'isico y del sexual. Las universidades son, por tanto, un punto de partida razonable para programas de prevenci\'on adaptados a cada cultura.
+
+\subsection{Contexto Peruano: Evidencia Estad\'istica Reciente}
+
+Las cifras nacionales dan la medida del problema. Seg\'un la ENDES 2022, el 55.7\% de las mujeres de 15 a 49 a\~{n}os sufri\'o alg\'un tipo de violencia de pareja a lo largo de su vida. La psicol\'ogica o verbal es la m\'as frecuente (45.8\%), muy por encima de la f\'isica (22.2\%) y de la sexual (4.3\%). Bar\'on-Lozada et al. (2022), en un an\'alisis secundario de la ENDES 2019, encontraron que las mujeres con baja autonom\'ia registran una prevalencia de violencia psicol\'ogica significativamente mayor que las de alta autonom\'ia, lo que ata el fen\'omeno a las desigualdades de g\'enero.
+
+Hay un dato que merece atenci\'on aparte: la baja b\'usqueda de ayuda institucional. Seg\'un datos de 2023, menos de un tercio de las mujeres que sufren VPI acude a las autoridades; dos tercios recurren a personas cercanas de confianza. La distancia entre prevalencia y denuncia indica d\'onde conviene reforzar la detecci\'on temprana: en los entornos comunitarios y educativos, no solo en las instituciones formales.
+
+\subsection{Brechas Identificadas en la Literatura}
+
+El an\'alisis bibliom\'etrico dej\'o a la vista cuatro vac\'ios:
+
+\begin{itemize}
+    \item \textbf{Escasez de estudios en Am\'erica Latina y el Per\'u:} La b\'usqueda espec\'ifica para la regi\'on arroj\'o pocos resultados, se\~{n}al de que el contexto latinoamericano est\'a subrepresentado en Scopus. Frente a los \'indices del INEI (2023), el desfase preocupa.
+
+    \item \textbf{Gaslighting como constructo emergente:} Con 21 publicaciones en Scopus, el gaslighting a\'un no tiene un corpus cient\'ifico consolidado, aunque la pr\'actica cl\'inica lo identifica desde hace tiempo y el t\'ermino ya circula socialmente.
+
+    \item \textbf{Costo econ\'omico de la violencia psicol\'ogica en particular:} Los estudios econ\'omicos suelen tratar la VPI como un todo y no a\'islan el impacto de la modalidad psicol\'ogica.
+
+    \item \textbf{Falta de programas preventivos validados para universidades latinoamericanas:} La literatura se concentra en prevalencia y factores de riesgo. Casi no hay evaluaciones de intervenciones preventivas adaptadas a la universidad latinoamericana, y sin ellas los hallazgos no llegan a convertirse en pol\'itica institucional.
+\end{itemize}
+
+% ============================================================
+\section{Discusi\'on}
+% ============================================================
+
+El an\'alisis bibliom\'etrico y la revisi\'on de la literatura coinciden en que la violencia psicol\'ogica desborda el \'ambito cl\'inico individual. La evidencia proviene de pa\'ises y metodolog\'ias muy distintas, desde metaan\'alisis y estudios longitudinales hasta encuestas de salud mental a escala global, y todas apuntan a lo mismo: el da\~{n}o es psicol\'ogico, pero tambi\'en econ\'omico y social.
+
+El aporte te\'orico que m\'as pesa en esta revisi\'on es la dimensi\'on neurobiol\'ogica. El modelo \textit{Neuro-IPVAW} de Daugherty et al. (2024) explica por qu\'e los efectos duran tanto: la hipercortisolemia cr\'onica altera la estructura del hipocampo y de ah\'i vienen el deterioro de la memoria y la desregulaci\'on emocional. Con eso, el abuso psicol\'ogico deja de ser una categor\'ia difusa y pasa a ser una patolog\'ia con sustrato org\'anico documentable, algo que importa tanto a los sistemas de salud como a los procesos judiciales.
+
+El v\'inculo traum\'atico, por su parte, a\~{n}ade profundidad relacional al ciclo de Walker (1984). Effiong et al. (2022) muestran que no se trata de un fallo de juicio de la v\'ictima, sino del resultado de procesos emp\'aticos y neurol\'ogicos predecibles. Operadores de justicia y profesionales de la salud deber\'ian leer la permanencia en la relaci\'on abusiva con esa clave.
+
+Vista como ecosistema relacional, la violencia psicol\'ogica degrada el entorno de seguridad primario de una persona, que es su v\'inculo cercano, del mismo modo en que la contaminaci\'on degrada un ecosistema natural: al principio nadie lo nota, el da\~{n}o se acumula y revertirlo cuesta a\~{n}os. La analog\'ia viene al caso en un curso de Ecolog\'ia porque muestra que el equilibrio sist\'emico rige igual en los ecosistemas naturales que en los vinculares.
+
+Que el \textit{gaslighting} aparezca como subcampo emergente indica una tarea pendiente para la psicolog\'ia y las ciencias sociales: construir instrumentos de medici\'on y protocolos de intervenci\'on propios. Bhatti et al. (2023) y Ciabatti (2025) dieron los primeros pasos, pero 21 publicaciones son pocas para un mecanismo tan extendido.
+
+En el Per\'u, las cifras de la ENDES 2022 y el an\'alisis de Bar\'on-Lozada et al. (2022) muestran que el pa\'is sigue el patr\'on global y enfrenta una prevalencia alta de violencia psicol\'ogica. La distancia entre esos \'indices y la escasa presencia peruana en Scopus no significa que el fen\'omeno sea menor aqu\'i, sino que casi no se publica sobre \'el en revistas indexadas. El estudio de Osorio Guzm\'an et al. (2021) en cuatro pa\'ises latinoamericanos apunta a que las universidades de la regi\'on comparten los mismos patrones de violencia psicol\'ogica en el noviazgo, lo que vuelve razonable una respuesta preventiva coordinada a escala regional.
+
+% ============================================================
+\section{Conclusiones}
+% ============================================================
+
+Del trabajo se desprenden cinco conclusiones:
+
+\begin{enumerate}
+    \item La violencia psicol\'ogica produce consecuencias cl\'inicas comparables a las de la violencia f\'isica, y superiores en algunos indicadores: TEPT, depresi\'on, ansiedad y deterioro de la autoestima. Las 6,039 publicaciones halladas en Scopus sostienen esta afirmaci\'on.
+
+    \item El control coercitivo, el gaslighting y la invalidaci\'on act\'uan de forma sist\'emica y acumulativa. Entender c\'omo funcionan es condici\'on previa para dise\~{n}ar intervenciones que sirvan, sobre todo entre j\'ovenes universitarios.
+
+    \item El impacto econ\'omico de la violencia de pareja se puede medir: reduce la productividad laboral y acad\'emica, aumenta el uso de servicios de salud y deja costos sist\'emicos estimados en billones de d\'olares que paga toda la sociedad (Peterson et al., 2018).
+
+    \item Scopus deja ver tres brechas: el gaslighting, el contexto latinoamericano y el costo econ\'omico de la violencia psicol\'ogica aislada. En los tres casos la producci\'on cient\'ifica queda por debajo de la relevancia social del problema.
+
+    \item La violencia psicol\'ogica degrada el ecosistema relacional de una persona como la contaminaci\'on degrada un ecosistema natural: en silencio, por acumulaci\'on, y con efectos que terminan alcanzando otros niveles del sistema social.
+\end{enumerate}
+
+\textbf{Recomendaci\'on:} Las universidades peruanas, la UNSA incluida, deber\'ian incorporar m\'odulos de detecci\'on y prevenci\'on de la violencia psicol\'ogica en el noviazgo, articulados con los servicios de bienestar estudiantil y con protocolos claros de derivaci\'on psicol\'ogica. Conviene, adem\'as, impulsar la publicaci\'on de investigaci\'on local en revistas indexadas: la brecha de visibilidad no se cierra sola.
+
+La violencia psicol\'ogica no ocurre solo en los contextos m\'as vulnerables. Atraviesa los v\'inculos afectivos y las aulas de cualquier estrato social, y su mayor ventaja es que casi nunca se la nombra. Ponerle nombre, medirla y prevenirla es una tarea que corresponde a la salud, a la educaci\'on y a la ley por igual.
+
+% ============================================================
+\section*{Referencias}
+\addcontentsline{toc}{section}{Referencias}
+% ============================================================
+
+\begin{itemize}[leftmargin=1.27cm, itemindent=-1.27cm, labelsep=0pt, label={}, itemsep=6pt, parsep=0pt, topsep=4pt]
+
+    \item Arslan, G. (2016). Psychological maltreatment, emotional and behavioral problems in adolescents: The mediating role of resilience and self-esteem. \textit{Child Abuse and Neglect, 52}, 200--209. \url{https://doi.org/10.1016/j.chiabu.2015.09.010}
+
+    \item Bar\'on-Lozada, F. A., Basualdo-Mel\'endez, G. W., Vargas-Fern\'andez, R., Hern\'andez-V\'asquez, A., \& Bendezu-Quispe, G. (2022). Women's autonomy and intimate partner violence in Peru: Analysis of a national health survey. \textit{International Journal of Environmental Research and Public Health, 19}(21), 14373. \url{https://doi.org/10.3390/ijerph192114373}
+
+    \item Bacchus, L. J., Ranganathan, M., Watts, C., \& Devries, K. (2018). Recent intimate partner violence against women and health: A systematic review and meta-analysis of cohort studies. \textit{BMJ Open, 8}(7), e019995. \url{https://doi.org/10.1136/bmjopen-2017-019995}
+
+    \item Banyard, V. L., Potter, S. J., \& Turner, W. A. (2011). The impact of interpersonal violence in adulthood on women's job satisfaction and productivity: The mediating roles of mental and physical health. \textit{Psychology of Violence, 1}(1), 16--28. \url{https://doi.org/10.1037/a0022742}
+
+    \item Bhatti, M. M., Manzoor, I., \& Ahmed, A. (2023). Psychometric development and validation of victim gaslighting questionnaire (VGQ): Across female sample from Pakistan. \textit{International Journal of Human Rights in Healthcare, 16}(1), 1--15. \url{https://doi.org/10.1108/IJHRH-12-2020-0119}
+
+    \item Brewer, N., Doley, J. L., Rando, K., Martinez, C. R., \& Dudley, D. J. (2018). Intimate partner violence, health, sexuality, and academic performance among a national sample of undergraduates. \textit{Journal of American College Health, 67}(7), 634--642. \url{https://doi.org/10.1080/07448481.2018.1454929}
+
+    \item Ciabatti, M. (2025). Gaslighting experience, psychological health, and well-being: The role of self-compassion and social support. \textit{Journal of Interpersonal Violence, 40}(1--2), 1--22. \url{https://doi.org/10.1177/08862605241307232}
+
+    \item Corsi, J. (2010). \textit{Violencia familiar: Una mirada interdisciplinaria sobre un grave problema social}. Paid\'os.
+
+    \item Daugherty, J. C., Garc\'ia-Navas-Menchero, M., Fern\'andez-Fillol, C., Hidalgo-Ruzzante, N., \& P\'erez-Garc\'ia, M. (2024). Tentative causes of brain and neuropsychological alterations in women victims of intimate partner violence. \textit{Brain Sciences, 14}(10), 996. \url{https://doi.org/10.3390/brainsci14100996}
+
+    \item Dye, H. L. (2020). Is emotional abuse as harmful as physical and/or sexual abuse? \textit{Journal of Child and Adolescent Trauma, 13}(4), 399--407. \url{https://doi.org/10.1007/s40653-019-00292-y}
+
+    \item Effiong, J. E., Ibeagha, P. N., \& Iorfa, S. K. (2022). Traumatic bonding in victims of intimate partner violence is intensified via empathy. \textit{Journal of Social and Personal Relationships, 39}(10), 3095--3119. \url{https://doi.org/10.1177/02654075221106237}
+
+    \item Gibbs, A., Dunkle, K., Ramsoomar, L., Willan, S., Hargreaves, J., Jewkes, R., \& Chirwa, E. (2018). Associations between poverty, mental health and substance use, gender power, and intimate partner violence amongst young women and men in urban informal settlements in South Africa. \textit{PLOS ONE, 13}(10), e0204956. \url{https://doi.org/10.1371/journal.pone.0204956}
+
+    \item Hirigoyen, M.-F. (1999). \textit{El acoso moral: El maltrato psicol\'ogico en la vida cotidiana}. Ediciones Paid\'os.
+
+    \item Huang, D., Liu, D., Wan, X., Zou, K., \& Gong, X. (2024). A bibliometric and knowledge-map analysis of psychological violence from 2003 to 2022. \textit{Heliyon, 10}(18), e37675. \url{https://doi.org/10.1016/j.heliyon.2024.e37675}
+
+    \item Instituto Nacional de Estad\'istica e Inform\'atica. (2023). \textit{Per\'u: Encuesta Demogr\'afica y de Salud Familiar -- ENDES 2022}. INEI. \url{https://www.inei.gob.pe/}
+
+    \item Kessler, R. C., Aguilar-Gaxiola, S., Alonso, J., Benjet, C., Bromet, E. J., Cardoso, G., \& Koenen, K. C. (2017). Trauma and PTSD in the WHO World Mental Health Surveys. \textit{European Journal of Psychotraumatology, 8}(Suppl. 5), 1353383. \url{https://doi.org/10.1080/20008198.2017.1353383}
+
+    \item Marganski, A., \& Melander, L. (2018). Intimate partner violence victimization in the cyber and real world: Examining the extent of cyber aggression experiences and its association with in-person dating violence. \textit{Journal of Interpersonal Violence, 33}(7), 1071--1095. \url{https://doi.org/10.1177/0886260515614283}
+
+    \item O'Leary, K. D. (1999). Psychological abuse: A variable deserving critical attention in domestic violence. \textit{Violence and Victims, 14}(1), 3--23. \url{https://doi.org/10.1891/0886-6708.14.1.3}
+
+    \item Osorio Guzm\'an, M., Dom\'inguez-Espinosa, A., Navarro-Loli, J. S., Betancourt-Ocampo, D., Mu\~{n}oz-Trujillo, L. A., Cruz-Morales, S. E., \& Rondero-Herrera, N. (2021). Investigaci\'on intercultural latinoamericana sobre abuso en relaciones de pareja de j\'ovenes universitarios. \textit{Revista Interamericana de Psicolog\'ia, 55}(3), e1441. \url{https://doi.org/10.30849/ripijp.v55i3.1441}
+
+    \item Organizaci\'on Mundial de la Salud. (2022). \textit{Informe mundial sobre salud mental: Transformar la salud mental para todos}. OMS. \url{https://www.who.int/es/publications/i/item/9789240050860}
+
+    \item Peterson, C., Kearns, M. C., McIntosh, W. L., Estefan, L. F., Nicolaidis, C., McCollister, K. E., \& Florence, C. (2018). Lifetime economic burden of intimate partner violence among U.S. adults. \textit{American Journal of Preventive Medicine, 55}(4), 433--444. \url{https://doi.org/10.1016/j.amepre.2018.04.049}
+
+    \item Pico-Alfonso, M. A., Garcia-Linares, M. I., Celda-Navarro, N., Blasco-Ros, C., Echebur\'ua, E., \& Martinez, M. (2006). The impact of physical, psychological, and sexual intimate male partner violence on women's mental health. \textit{Journal of Women's Health, 15}(5), 599--611. \url{https://doi.org/10.1089/jwh.2006.15.599}
+
+    \item Potter, L. C., Morris, R., Hegarty, K., Garc\'ia-Moreno, C., \& Feder, G. (2021). Categories and health impacts of intimate partner violence in the World Health Organization multi-country study on women's health and domestic violence. \textit{International Journal of Epidemiology, 50}(2), 693--706. \url{https://doi.org/10.1093/ije/dyaa220}
+
+    \item Revista CNEIP. (2025). Factores individuales predictores de la ciberviolencia de pareja en j\'ovenes universitarios de Le\'on. \textit{Revista CNEIP}. \url{https://revistacneipne.org/index.php/cneip/article/view/255/318}
+
+    \item Sackett, L. A., \& Saunders, D. G. (1999). The impact of different forms of psychological abuse on battered women. \textit{Violence and Victims, 14}(1), 105--117. \url{https://doi.org/10.1891/0886-6708.14.1.105}
+
+    \item Stark, E. (2019). Coercive control: Update and review. \textit{Violence Against Women, 25}(1), 81--104. \url{https://doi.org/10.1177/1077801218816191}
+
+    \item Universidad Aut\'onoma de San Luis Potos\'i. (s.f.). \textit{Violencia psicol\'ogica}. UASLP.
+
+    \item van Eck, N. J., \& Waltman, L. (2010). Software survey: VOSviewer, a computer program for bibliometric mapping. \textit{Scientometrics, 84}(2), 523--538. \url{https://doi.org/10.1007/s11192-009-0146-3}
+
+    \item Van der Kolk, B. A. (2014). \textit{The body keeps the score: Brain, mind, and body in the healing of trauma}. Viking.
+
+    \item Walker, L. E. (1984). \textit{The battered woman syndrome}. Springer.
+
+    \item Widom, C. S., Czaja, S., \& Dutton, M. A. (2018). Does adult attachment style mediate the relationship between childhood maltreatment and mental and physical health outcomes? \textit{Child Abuse and Neglect, 76}, 533--545. \url{https://doi.org/10.1016/j.chiabu.2017.05.002}
+
+    \item Wood, L., Braun-Janzen, C. A., Shopp, M. K., \& Braun, J. (2020). Mental health and academic impacts of intimate partner violence among IHE-attending women. \textit{Journal of American College Health, 68}(3), 264--272. \url{https://doi.org/10.1080/07448481.2018.1546710}
+
+\end{itemize}
+
+\end{document}

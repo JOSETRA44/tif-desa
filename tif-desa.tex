@@ -1,0 +1,356 @@
+\documentclass[12pt, a4paper]{article}
+
+% --- PREAMBLE (estilo visual reutilizado de plantilla.tex) ---
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{positioning, backgrounds, fit, arrows.meta}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{multicol}
+\usepackage{enumitem}
+\setlist[itemize]{label=--}
+
+\usepackage{titlesec}
+\titleformat*{\section}{\normalsize\bfseries}
+\titleformat*{\subsection}{\normalsize\bfseries}
+\titleformat*{\subsubsection}{\normalsize\bfseries}
+
+\usepackage{xcolor}
+\definecolor{unsa_red}{RGB}{120, 0, 0}
+% --- Paleta para el mapa bibliometrico nativo (estilo VOSviewer) ---
+\definecolor{cl_ineq}{RGB}{178, 34, 52}    % Cluster I  - Desigualdad y violencia letal
+\definecolor{cl_pov}{RGB}{214, 124, 24}    % Cluster II - Pobreza, desempleo y crimen
+\definecolor{cl_cost}{RGB}{36, 116, 168}   % Cluster III- Costos economicos de la violencia
+\definecolor{cl_abuse}{RGB}{90, 40, 120}   % Cluster IV - Violencia economica / abuso
+\definecolor{cl_emp}{RGB}{34, 130, 94}     % Cluster V  - Empoderamiento e IPV
+\definecolor{cl_core}{RGB}{38, 38, 58}     % Nodo nucleo
+\definecolor{edgegray}{RGB}{150, 150, 165}
+\definecolor{panelbg}{RGB}{249, 250, 252}
+\definecolor{panelborder}{RGB}{208, 213, 222}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=black,
+    urlcolor=blue,
+    pdftitle={Violencia y Economia - Revision bibliografica - TIF Desarrollo Emocional},
+}
+
+\begin{document}
+
+% ============================================================
+%  PORTADA
+% ============================================================
+\begin{titlepage}
+    \centering
+    \vspace*{0.2cm}
+
+    {\Large \textbf{UNIVERSIDAD NACIONAL DE SAN AGUSTÍN DE AREQUIPA}} \\[0.2cm]
+    {\large \textbf{FACULTAD DE ECONOMÍA}} \\[0.1cm]
+    {\large \textbf{ESCUELA PROFESIONAL DE ECONOMÍA}} \\[0.25cm]
+
+    \includegraphics[width=0.20\textwidth]{logo_unsa.png} \\[0.3cm]
+
+    {\small \textit{Trabajo de Investigación Formativa}} \\[0.2cm]
+    {\large \textbf{``VIOLENCIA Y ECONOMÍA: UNA REVISIÓN}}\\[0.1cm]
+    {\large \textbf{BIBLIOGRÁFICA CRÍTICA DE SUS RELACIONES}}\\[0.1cm]
+    {\large \textbf{BIDIRECCIONALES''}} \\[0.4cm]
+
+    \begin{flushleft}
+        \textbf{CURSO:} DESARROLLO EMOCIONAL, GESTIÓN DE CONFLICTOS Y LIDERAZGO \\[0.2cm]
+        \textbf{DOCENTE:} Kelly Giuliana Orbegoso Paredes \\[0.2cm]
+        \textbf{SEMESTRE:} 2026-A \\[0.2cm]
+        \textbf{INTEGRANTES:}
+        \begin{itemize}
+            \item Callo Cama, Franklin
+            \item Capia Condori, Rodrigo Anderson
+            \item Cutipa Coaquira, Christian Deyve
+            \item Huanaco Muñoz, Jose Gabriel
+            \item Huanca Cayo, Salma Yuliet
+        \end{itemize}
+    \end{flushleft}
+
+    \vfill
+    {\large Arequipa -- Perú} \\[0.1cm]
+    {\large 2026}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ============================================================
+\section*{Resumen}
+\addcontentsline{toc}{section}{Resumen}
+% ============================================================
+
+La violencia y la economía mantienen una relación de doble sentido. Las condiciones económicas adversas, como la pobreza, la desigualdad de ingresos y el desempleo, elevan la probabilidad de conductas violentas; la violencia, a su vez, destruye capital humano, reduce la productividad y traslada costos a los hogares, las empresas y el Estado. Este artículo revisa de forma crítica y actualizada el vínculo bidireccional entre ambas variables, con el fin de sistematizar la evidencia reciente y ordenar sus líneas explicativas. Se revisaron 26 fuentes: 23 estudios empíricos publicados en su mayoría entre 2025 y 2026, indexados en la base de datos Scopus, y tres obras teóricas fundacionales, seleccionadas por su pertinencia con el eje violencia--economía. Los estudios se agruparon en cinco líneas temáticas: desigualdad y violencia letal; pobreza, desempleo y crimen; costos económicos de la violencia; abuso económico en la pareja; y empoderamiento económico y violencia de pareja. En la dirección economía$\rightarrow$violencia los hallazgos son consistentes: la desigualdad de ingresos, sobre todo por encima de un coeficiente de Gini cercano a 41, se asocia con mayores tasas de homicidio, y el efecto es más marcado en América Latina. En la dirección violencia$\rightarrow$economía, la evidencia cuantifica pérdidas que en algunos países se acercan al 2\,\% del PIB. En el ámbito de la pareja, las intervenciones de empoderamiento económico arrojan resultados mixtos, ya que pueden reducir la violencia o, en sus fases iniciales, provocar una reacción adversa (\textit{male backlash}). El vínculo entre violencia y economía es, por tanto, circular, y romperlo exige políticas que combinen equidad, seguridad y protección social.
+
+\vspace{0.3cm}
+\noindent\textbf{Palabras clave:} violencia; pobreza; desigualdad de ingresos; costos de la violencia; empoderamiento económico; violencia de pareja.
+
+% ============================================================
+\section{Introducción}
+% ============================================================
+
+La violencia es uno de los problemas de salud pública y de desarrollo más persistentes del mundo actual. Más allá del sufrimiento que provoca, la violencia interpersonal (el homicidio, la violencia de pareja y el castigo físico severo hacia la niñez) está mucho más extendida y resulta más costosa que la violencia colectiva de las guerras y el terrorismo, aunque reciba menos atención mediática (Hoeffler \& Fearon, 2026). Entender sus causas y sus consecuencias obliga a mirar más allá del acto individual, hacia las estructuras sociales y económicas que la hacen posible.
+
+La economía ocupa un lugar central en esa explicación. En la teoría económica del crimen, el individuo pondera los beneficios esperados del delito frente a su costo de oportunidad y a la probabilidad de sanción (Becker, 1968). Cuando el empleo formal escasea o los ingresos lícitos se contraen, ese costo de oportunidad baja y el delito se vuelve una alternativa comparativamente más atractiva. A esta lectura microeconómica se añaden dos aportes clásicos. Galtung (1969) introdujo la noción de violencia estructural, el daño evitable que las desigualdades sociales infligen a las personas al impedirles desarrollar su potencial. Merton (1938) describió cómo la distancia entre las metas de éxito que promueve una cultura y los medios legítimos para alcanzarlas genera tensiones que pueden desembocar en conducta desviada.
+
+Examinar el binomio violencia--economía resulta especialmente pertinente para la formación de un economista. Del lado de las causas, las condiciones materiales de pobreza, desigualdad y desempleo moldean la incidencia de la violencia. Del lado de las consecuencias, la violencia frena el desarrollo: desalienta la inversión, deteriora el capital humano desde la primera infancia y absorbe recursos públicos que podrían destinarse a otros fines. En el Perú el problema es cotidiano. El homicidio muestra fuertes desigualdades socio-geográficas ligadas a la pobreza monetaria y a la población joven que ni estudia ni trabaja (Zea-Montesinos et al., 2025), y la composición social de las víctimas cambió tras la pandemia (Enriquez Canto, 2026).
+
+Este trabajo ofrece una revisión bibliográfica actualizada de la investigación sobre la relación bidireccional entre violencia y economía. Se revisaron 26 fuentes, en su mayoría artículos publicados en los últimos años en revistas indexadas en Scopus, junto con algunas obras teóricas de referencia.
+
+% ============================================================
+\section{Objetivo}
+% ============================================================
+
+Analizar, mediante una revisión bibliográfica crítica y actualizada, la relación bidireccional entre la violencia y los factores económicos (pobreza, desigualdad de ingresos, desempleo y desarrollo). El análisis distingue los mecanismos por los que las condiciones económicas inciden en la violencia de los costos que la violencia impone a los individuos, los hogares y las sociedades.
+
+% ============================================================
+\section{Metodología}
+% ============================================================
+
+El presente trabajo es un estudio de revisión bibliográfica de la literatura científica sobre la relación entre violencia y economía. La búsqueda se realizó sobre todo en la base de datos \textit{Scopus}, con consultas booleanas que combinaron los descriptores \textit{violence}, \textit{homicide} y \textit{crime} con \textit{poverty}, \textit{income inequality}, \textit{unemployment}, \textit{economic cost}, \textit{economic empowerment} e \textit{intimate partner violence}. Se dio preferencia a artículos y revisiones publicados entre 2024 y 2026, sin descartar obras teóricas fundacionales por su valor conceptual. Los criterios de inclusión fueron la pertinencia temática con el eje violencia--economía, la disponibilidad de datos bibliográficos completos (autoría, revista y DOI) y el aporte de evidencia empírica o de síntesis. De un conjunto amplio de resultados se seleccionaron 26 fuentes, que se organizaron en cinco líneas temáticas para facilitar su interpretación y la construcción del estado del arte.
+
+% ============================================================
+\section{Antecedentes}
+% ============================================================
+
+El balance de la investigación previa permite reconstruir el objeto de estudio y ordenar el diálogo entre autores. Las revisiones y síntesis sobre la relación violencia--economía no faltan en la literatura reciente. Pueden citarse los siguientes ejemplos.
+
+En cuanto a la dirección que va de la economía a la violencia, Riveros-Gavilanes et al. (2026) aplican un enfoque global de regresión discontinua con datos de 1990 a 2020 e identifican una discontinuidad positiva y significativa en la violencia a partir de un coeficiente de Gini cercano a 41, con semielasticidades de 0,43 y 0,46. Los autores advierten que esta relación se explica sobre todo por los datos de América Latina, lo que sugiere que el nexo desigualdad--violencia no es universal, sino dependiente del contexto. Sivakumar et al. (2026), con datos de panel de 106 países a lo largo de 34 años, hallan que el PIB per cápita se asocia de forma negativa con las tasas de criminalidad, mientras que la participación laboral femenina y la mortalidad infantil muestran asociaciones positivas en algunas regiones.
+
+Sobre la dirección inversa, Hoeffler y Fearon (2026) reúnen los datos globales de prevalencia y costos de la violencia colectiva e interpersonal y muestran que esta última resulta mucho más extendida y onerosa. Su tesis es que las altas tasas de violencia interpersonal no están fijadas por la cultura, sino que ceden cuando se las interviene de manera focalizada. Rowett et al. (2026) aportan una cifra concreta: en Túnez, el costo de la violencia contra la niñez asciende a 865 millones de dólares, cerca del 1,9\,\% del PIB.
+
+En el ámbito de la pareja, dos síntesis recientes resultan de consulta obligada. Williams et al. (2025) revisan de forma sistemática 25 estudios sobre microfinanzas y violencia contra las mujeres en países de ingresos bajos y medios, y concluyen que, aunque el microcrédito reduce la violencia en algunos casos, los resultados suelen ser nulos y en unos pocos la propia intervención la incrementa. Böhret et al. (2025), en un metaanálisis de 49 estudios en 31 países (106\,868 personas), encuentran una reducción significativa pero modesta de la violencia económica contra las mujeres (Hedges' $g = -0,076$), mayor cuando la intervención se dirige a la pareja y en el sur de Asia. Ambas revisiones advierten que la calidad y la comparabilidad de la evidencia todavía son limitadas.
+
+% ============================================================
+\section{Marco teórico}
+% ============================================================
+
+En la intersección de la economía y las ciencias sociales, una de las líneas que más interés ha despertado es el papel de las condiciones materiales en el origen de la violencia y, a la inversa, el papel de la violencia como obstáculo al desarrollo. La economía condiciona la violencia como factor estructural y, a la vez, absorbe sus costos.
+
+\subsection{Bases teóricas}
+
+\subsubsection{La violencia: concepto y tipos}
+
+La violencia adopta formas físicas, psicológicas, sexuales y económicas, y se despliega en los niveles interpersonal, comunitario y colectivo. Para el análisis económico es útil la distinción de Galtung (1969) entre la violencia directa, ejercida por un actor identificable, y la violencia estructural, que carece de un autor visible pero se materializa en las desigualdades que impiden a las personas satisfacer sus necesidades. Vista así, la pobreza no es solo el contexto de la violencia: es ya una forma de violencia. La literatura reciente ha llevado esta idea al plano de la pareja mediante la noción de abuso económico, que reúne los comportamientos dirigidos a mermar la capacidad de una persona para obtener, usar o conservar recursos económicos, y con ellos su seguridad financiera (Chatterji et al., 2026).
+
+\subsubsection{Los factores económicos: pobreza, desigualdad y desempleo}
+
+Del lado económico, la literatura se concentra en tres variables. La desigualdad de ingresos, medida por el coeficiente de Gini, es el correlato macroeconómico más robusto de la violencia letal (Riveros-Gavilanes et al., 2026). La pobreza y la privación material se vinculan tanto con la victimización como con la percepción de inseguridad: vivir en comunidades más pobres se asocia con una mayor percepción de aumento del delito en los planos nacional, municipal y vecinal (Marambio \& Navia, 2026). El desempleo y la precariedad laboral reducen el costo de oportunidad de las actividades ilícitas y, donde existen economías ilegales, abren una vía de movilidad ocupacional hacia el delito.
+
+\subsubsection{Mecanismos economía $\rightarrow$ violencia}
+
+La transmisión desde las condiciones económicas hacia la violencia opera por varias vías. La primera es el costo de oportunidad, en la tradición de la economía del crimen de Becker (1968): cuando las alternativas lícitas se estrechan, el delito se vuelve comparativamente más rentable. Marcillo-Yepez et al. (2026) ofrecen un caso empírico nítido. El Tratado de Libre Comercio entre Estados Unidos y Colombia de 2012, al intensificar la competencia importadora en maíz y frijol, elevó los robos a hogares y a personas en un 16\,\% y un 6\,\%, concentrados en municipios andinos con pocas alternativas económicas. Grajales-Marín et al. (2025) llegan a una conclusión afín desde la economía del conflicto: la marginación socioeconómica del departamento de Nariño coincide con los mayores niveles de cultivos ilícitos de Colombia.
+
+Una segunda vía es la de la desigualdad y la privación relativa, cercana a la teoría de la anomia de Merton (1938). No es solo la carencia absoluta, sino la brecha entre expectativas y logros, amplificada por la desigualdad, la que tensiona el tejido social (Riveros-Gavilanes et al., 2026; Sivakumar et al., 2026). Una tercera vía es la institucional: la corrupción y la debilidad del Estado explican buena parte de las diferencias de criminalidad entre países, y la desigualdad y la inestabilidad política pesan sobre su variación en el tiempo (Songsrirote, 2026). Por último, la transformación económica y digital abre nuevas formas de criminalidad financiera cuya vulnerabilidad depende más de la capacidad de gobernanza que de la digitalización en sí misma (Naqbi et al., 2026).
+
+\subsubsection{Mecanismos violencia $\rightarrow$ economía}
+
+En sentido inverso, la violencia degrada la base económica de las sociedades. El canal más inmediato es el de los costos directos e indirectos: gasto en salud y seguridad, productividad perdida y años de vida ajustados por discapacidad. Rowett et al. (2026) calculan que la violencia contra la niñez en Túnez equivale a cerca del 1,9\,\% del PIB, con la violencia psicológica como principal componente no letal. Un segundo canal afecta al capital humano desde la primera infancia. Currie et al. (2026) muestran que la exposición intrauterina a la violencia con armas de fuego aumenta la probabilidad de muy bajo peso al nacer y de prematuridad extrema, con un costo económico que solo en los atentados del francotirador de Beltway superó los 155 millones de dólares. Un tercer canal es el de la salud mental: una agresión eleva en un 98\,\% la probabilidad de un nuevo diagnóstico psiquiátrico en el año siguiente y aumenta el gasto sanitario asociado (Dunphy et al., 2026). La violencia, en suma, consume recursos que de otro modo alimentarían el desarrollo.
+
+\subsubsection{Violencia económica y empoderamiento en la pareja}
+
+En el ámbito de la pareja el vínculo se vuelve claramente circular. La dependencia económica de la mujer y las normas de género que restringen su acceso a los recursos operan como factores de riesgo de la violencia (Dalal et al., 2025; Chatterji et al., 2026). A la vez, la violencia adopta una forma económica, hecha de control, explotación y sabotaje del empleo, que prolonga la pobreza y la inseguridad habitacional de las víctimas (Byrt et al., 2025). Ante este panorama, las intervenciones de empoderamiento económico (microcrédito, transferencias monetarias, formación empresarial) se han ensayado como prevención, con resultados ambivalentes. Dulhunty (2025), con métodos cualitativos en la India, observa que el microcrédito puede desatar una reacción adversa masculina (\textit{male backlash}) en sus fases iniciales, que solo con el tiempo da paso a una negociación intrafamiliar más equilibrada. Lokot et al. (2025), en un seguimiento de nueve años en Bangladesh, comprueban que las transferencias de efectivo combinadas con comunicación para el cambio de comportamiento sostienen la reducción de la violencia, y que a largo plazo el motor de ese efecto es la seguridad económica del hogar. La evidencia experimental sobre programas como \textit{Girls Invest} en Nigeria (Fawole et al., 2026) y las revisiones sobre inseguridad alimentaria y violencia de género durante la pandemia (Abusbaitan et al., 2026) confirman que la dimensión económica es a la vez causa, forma y vía de prevención de la violencia.
+
+% ============================================================
+%  MAPA BIBLIOMETRICO NATIVO (estilo VOSviewer)
+% ============================================================
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    every node/.style={font=\footnotesize},
+    hub/.style={circle, draw=white, line width=0.6pt, text=white, font=\footnotesize\bfseries, minimum size=1.15cm, align=center, inner sep=1pt},
+    sat/.style={circle, draw=black!25, line width=0.4pt, fill=white, font=\scriptsize, minimum size=0.75cm, align=center, inner sep=0.5pt},
+    core/.style={circle, fill=cl_core, text=white, font=\small\bfseries, minimum size=1.55cm, align=center, inner sep=1pt},
+    link/.style={draw=edgegray, line width=0.5pt}
+]
+% --- Nucleo ---
+\node[core] (core) at (0,0) {VIOLENCIA\\$\updownarrow$\\ECONOMÍA};
+
+% --- Hubs de cluster ---
+\node[hub, fill=cl_ineq]  (ineq)  at (0,3.5)      {Desigualdad\\y homicidio};
+\node[hub, fill=cl_pov]   (pov)   at (3.55,1.1)   {Pobreza\\y crimen};
+\node[hub, fill=cl_cost]  (cost)  at (2.35,-3.1)  {Costos de\\la violencia};
+\node[hub, fill=cl_abuse] (abuse) at (-2.35,-3.1) {Abuso\\económico};
+\node[hub, fill=cl_emp]   (emp)   at (-3.55,1.1)  {Empodera-\\miento e IPV};
+
+% --- Satelites (autor, ano) ---
+\node[sat] (i1) at (-1.7,4.7) {Riveros\\2026};
+\node[sat] (i2) at (0.2,5.0)  {Sivakumar\\2026};
+\node[sat] (i3) at (1.9,4.6)  {Arroyave\\2026};
+\node[sat] (i4) at (2.9,3.3)  {Zea-M.\\2025};
+
+\node[sat] (p1) at (5.2,2.0)  {Marcillo\\2026};
+\node[sat] (p2) at (5.6,0.6)  {Marambio\\2026};
+\node[sat] (p3) at (5.0,-0.7) {Grajales\\2025};
+
+\node[sat] (c1) at (4.0,-3.6) {Hoeffler\\2026};
+\node[sat] (c2) at (3.0,-4.7) {Currie\\2026};
+\node[sat] (c3) at (1.5,-4.7) {Rowett\\2026};
+
+\node[sat] (a1) at (-3.9,-3.6){Chatterji\\2026};
+\node[sat] (a2) at (-3.0,-4.7){Böhret\\2025};
+\node[sat] (a3) at (-1.5,-4.7){Byrt\\2025};
+
+\node[sat] (e1) at (-5.6,0.6) {Williams\\2025};
+\node[sat] (e2) at (-5.2,2.0) {Dulhunty\\2025};
+\node[sat] (e3) at (-5.0,-0.7){Lokot\\2025};
+
+% --- Enlaces ---
+\begin{scope}[on background layer]
+\draw[link] (core)--(ineq); \draw[link] (core)--(pov);
+\draw[link] (core)--(cost); \draw[link] (core)--(abuse); \draw[link] (core)--(emp);
+\draw[link] (ineq)--(i1); \draw[link] (ineq)--(i2); \draw[link] (ineq)--(i3); \draw[link] (ineq)--(i4);
+\draw[link] (pov)--(p1); \draw[link] (pov)--(p2); \draw[link] (pov)--(p3);
+\draw[link] (cost)--(c1); \draw[link] (cost)--(c2); \draw[link] (cost)--(c3);
+\draw[link] (abuse)--(a1); \draw[link] (abuse)--(a2); \draw[link] (abuse)--(a3);
+\draw[link] (emp)--(e1); \draw[link] (emp)--(e2); \draw[link] (emp)--(e3);
+\draw[link, densely dashed] (abuse)--(emp);
+\draw[link, densely dashed] (ineq)--(pov);
+\draw[link, densely dashed] (cost)--(pov);
+\end{scope}
+\end{tikzpicture}
+\caption{Mapa bibliométrico de co-ocurrencia temática de la literatura revisada sobre violencia y economía. Los cinco conglomerados (colores) organizan las 23 fuentes empíricas en torno al núcleo bidireccional violencia--economía. Elaboración propia a partir de los registros de Scopus.}
+\label{fig:mapa}
+\end{figure}
+
+% ============================================================
+%  GRAFICO DE DISTRIBUCION POR CLUSTER
+% ============================================================
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    width=0.92\textwidth,
+    height=6.2cm,
+    bar width=26pt,
+    ymin=0, ymax=7,
+    ylabel={N.\textordmasculine\ de estudios},
+    ylabel style={font=\footnotesize},
+    symbolic x coords={I. Desigualdad, II. Pobreza, III. Costos, IV. Abuso, V. Empod.},
+    xtick={I. Desigualdad, II. Pobreza, III. Costos, IV. Abuso, V. Empod.},
+    x tick label style={font=\scriptsize, align=center},
+    ytick={0,1,2,3,4,5,6,7},
+    nodes near coords,
+    nodes near coords style={font=\scriptsize, text=black},
+    enlarge x limits=0.13,
+    axis lines=left,
+    tick style={draw=none},
+]
+\addplot+[draw=none, fill=cl_ineq, bar shift=0pt] coordinates {(I. Desigualdad,6)};
+\addplot+[draw=none, fill=cl_pov,  bar shift=0pt] coordinates {(II. Pobreza,4)};
+\addplot+[draw=none, fill=cl_cost, bar shift=0pt] coordinates {(III. Costos,4)};
+\addplot+[draw=none, fill=cl_abuse,bar shift=0pt] coordinates {(IV. Abuso,3)};
+\addplot+[draw=none, fill=cl_emp,  bar shift=0pt] coordinates {(V. Empod.,6)};
+\end{axis}
+\end{tikzpicture}
+\caption{Distribución de las 23 fuentes empíricas revisadas según línea temática. La mayor densidad de evidencia se concentra en el nexo desigualdad--violencia letal y en las intervenciones de empoderamiento económico frente a la violencia de pareja. Elaboración propia.}
+\label{fig:barras}
+\end{figure}
+
+% ============================================================
+\section{Crítica}
+% ============================================================
+
+Del examen de la literatura surgen varias observaciones críticas. La primera es el predominio del enfoque cuantitativo. La mayoría de los estudios se apoya en datos de panel, encuestas nacionales y diseños cuasi-experimentales, y escasean los trabajos cualitativos capaces de captar el sentido que los propios actores dan a la relación entre carencia económica y violencia. El estudio de Dulhunty (2025) es una excepción valiosa: gracias precisamente a su carácter cualitativo, explica por qué los estudios cuantitativos sobre microcrédito y violencia de pareja arrojan resultados contradictorios.
+
+La segunda observación es la heterogeneidad conceptual y de medición, que dificulta la comparación. La violencia económica rara vez se define de manera explícita, y a menudo se mide solo alguno de sus componentes, sobre todo el control económico, mientras que la perpetración casi nunca se registra (Böhret et al., 2025; Byrt et al., 2025). Con las microfinanzas ocurre algo parecido: como suelen entregarse junto con formación en género, resulta difícil aislar su efecto económico (Williams et al., 2025).
+
+La tercera es un sesgo geográfico. Buena parte de la evidencia sobre abuso económico y empoderamiento procede de países de ingresos bajos y medios de África y Asia. En cambio, la investigación sobre desigualdad y homicidio rara vez se produce en América Latina, aun cuando reconoce que allí se concentra el efecto (Riveros-Gavilanes et al., 2026). Los estudios peruanos y colombianos revisados (Zea-Montesinos et al., 2025; Enriquez Canto, 2026; Arroyave et al., 2026) muestran algo revelador: la caída de los homicidios no reduce por sí sola las desigualdades socioeconómicas que los sostienen. Es un vacío que este tipo de trabajos apenas empieza a llenar.
+
+Queda una última asimetría. Se investiga más el paso de la economía a la violencia que el inverso, y son muy pocos los diseños que modelan ambos sentidos a la vez, pese a que la relación es probablemente circular y opera con rezagos temporales.
+
+% ============================================================
+\section{Conclusiones}
+% ============================================================
+
+La literatura revisada coincide en que violencia y economía mantienen una relación estrecha y de doble sentido. En la dirección que va de la economía a la violencia, la desigualdad de ingresos se confirma como el correlato macroeconómico más robusto de la violencia letal, con un umbral crítico en torno a un coeficiente de Gini de 41 y un efecto especialmente fuerte en América Latina (Riveros-Gavilanes et al., 2026). A ello se suman la pobreza, el desempleo y la debilidad institucional, que reducen el costo de oportunidad del delito (Becker, 1968; Marcillo-Yepez et al., 2026; Songsrirote, 2026).
+
+En la dirección inversa, la evidencia cifra costos que en algunos países rondan el 2\,\% del PIB y que empiezan a acumularse incluso antes del nacimiento, con daño al capital humano y a la salud mental de las poblaciones afectadas (Hoeffler \& Fearon, 2026; Rowett et al., 2026; Currie et al., 2026; Dunphy et al., 2026).
+
+En la pareja, el vínculo se cierra sobre sí mismo: la dependencia económica alimenta la violencia y la violencia adopta formas económicas que perpetúan la pobreza. Las intervenciones de empoderamiento económico ofrecen una vía de prevención prometedora, aunque de resultados desiguales y sensibles al contexto y al riesgo de reacción adversa (Williams et al., 2025; Böhret et al., 2025; Dulhunty, 2025). Conviene seguir investigando la relación con metodologías diversas y desde la propia realidad latinoamericana y peruana.
+
+% ============================================================
+\section{Implicaciones prácticas}
+% ============================================================
+
+Los hallazgos tienen implicaciones para la política pública y para la gestión de conflictos y el liderazgo. En materia de política pública, reducir la violencia exige una estrategia de doble vía que una la seguridad y la disuasión con la equidad. Donde los homicidios bajan sin que disminuyan las desigualdades de fondo, los avances resultan frágiles (Arroyave et al., 2026). Los acuerdos comerciales y las reformas económicas deberían venir acompañados de redes de protección social capaces de amortiguar los choques que, de otro modo, terminan en delito (Marcillo-Yepez et al., 2026).
+
+En la prevención de la violencia de pareja, los programas de empoderamiento económico deben diseñarse conscientes del riesgo de reacción adversa. Funcionan mejor cuando involucran a la pareja, incorporan un componente de género y sostienen la seguridad económica del hogar en el tiempo (Böhret et al., 2025; Lokot et al., 2025).
+
+Para la formación en gestión de conflictos y liderazgo, entender el sustrato económico de la violencia permite un liderazgo más informado. Si la agresión rara vez es un hecho aislado y suele expresar tensiones estructurales, las intervenciones organizacionales y comunitarias pueden orientarse a las causas y no solo a los síntomas. Es, además, un terreno donde la economía como disciplina tiene mucho que aportar, y una invitación a que los futuros economistas sigan investigándolo.
+
+% ============================================================
+\section*{Bibliografía}
+\addcontentsline{toc}{section}{Bibliografía}
+% ============================================================
+
+\begin{itemize}\setlength{\itemsep}{4pt}
+
+\item \textbf{Abusbaitan, H. A., Gondwe, K. W., Pirsch, A., Eyadat, A., Alshakhshir, N. S., Vilakazi, N., \ldots\ Dressel, A. (2026).} Food insecurity and gender-based violence against women during the COVID-19 pandemic: a systematic review. \textit{BMC Public Health, 26}(1). \url{https://doi.org/10.1186/s12889-026-26253-3}
+
+\item \textbf{Arroyave, I., Jimenez-Arango, M., \& Mezones-Holguín, E. (2026).} Reducing homicides and homicide education inequalities: deterrence and negotiation in Colombian security policies over 1999--2017. \textit{International Journal of Injury Control and Safety Promotion, 33}(2), 322--334. \url{https://doi.org/10.1080/17457300.2026.2656932}
+
+\item \textbf{Becker, G. S. (1968).} Crime and punishment: An economic approach. \textit{Journal of Political Economy, 76}(2), 169--217.
+
+\item \textbf{Böhret, I. A., Subramonia Pillai, V., \& Steinert, J. I. (2025).} What works in reducing economic violence against women: Global evidence from a systematic review and meta-analysis. \textit{Trauma, Violence, \& Abuse}. \url{https://doi.org/10.1177/15248380251383915}
+
+\item \textbf{Byrt, A., Cook, K., \& Burgin, R. (2025).} Addressing economic abuse in intimate-partner violence interventions: A Bacchian analysis of responsibility. \textit{Journal of Family Violence, 40}(2), 419--433. \url{https://doi.org/10.1007/s10896-023-00639-y}
+
+\item \textbf{Chatterji, S., O'Connor, J., Zane, A., \& Steinert, J. I. (2026).} Economic abuse in low and middle-income countries: A scoping review. \textit{Trauma, Violence, \& Abuse, 27}(3), 741--756. \url{https://doi.org/10.1177/15248380251325194}
+
+\item \textbf{Currie, J., Dursun, B., Hatch, M., \& Tekin, E. (2026).} The hidden cost of firearm violence on infants in utero. \textit{Review of Economics and Statistics}. \url{https://doi.org/10.1162/REST.a.1819}
+
+\item \textbf{Dalal, K., Biswas, A., Chakraborty, S., \& Davis, C. (2025).} Prevalence, socioeconomic determinants, and regional disparities of intimate partner violence (IPV) in India: A review over the three National Family Health Surveys. \textit{Shiraz E-Medical Journal, 26}(6). \url{https://doi.org/10.5812/semj-148693}
+
+\item \textbf{Dulhunty, A. (2025).} A qualitative examination of microfinance and intimate partner violence in India: Understanding the role of male backlash and household bargaining models. \textit{World Development, 186}. \url{https://doi.org/10.1016/j.worlddev.2024.106805}
+
+\item \textbf{Dunphy, C., Peterson, C., Rawy, M., Xu, L., Zhang, K., Zhu, S., \& Florence, C. (2026).} Mental health diagnosis and costs after unintentional injuries and assaults. \textit{American Journal of Preventive Medicine, 71}(2). \url{https://doi.org/10.1016/j.amepre.2026.108322}
+
+\item \textbf{Enriquez Canto, Y. (2026).} Post-pandemic social concentration of homicide victims in Peru: shifts in victim composition across social groups. \textit{International Journal of Injury Control and Safety Promotion}. \url{https://doi.org/10.1080/17457300.2026.2698668}
+
+\item \textbf{Fawole, O. I., Okedare, O. O., Salawu, M. M., Kiene, S. M., Lundgren, R., Frost, E., \ldots\ Reed, E. (2026).} Evaluation of Girls Invest, an economic empowerment intervention to address social and economic risks associated with intimate partner violence among adolescent girls in Ibadan, Nigeria. \textit{BMC Women's Health, 26}(1). \url{https://doi.org/10.1186/s12905-026-04347-9}
+
+\item \textbf{Galtung, J. (1969).} Violence, peace, and peace research. \textit{Journal of Peace Research, 6}(3), 167--191. \url{https://doi.org/10.1177/002234336900600301}
+
+\item \textbf{Grajales-Marín, A. F., Sepúlveda-Murillo, F. H., Tapia, A., \& Tabares, A. (2025).} Spatial analysis of socioeconomic data and its relationship with illicit crops in Nariño-Colombia. \textit{PLoS ONE, 20}(1). \url{https://doi.org/10.1371/journal.pone.0316709}
+
+\item \textbf{Hoeffler, A., \& Fearon, J. D. (2026).} \textit{Worse than war: The global costs of violence}. Stanford University / Universität Konstanz.
+
+\item \textbf{Lokot, M., Sultana, N., Hidrobo, M., Ahmed, A., Hoddinott, J., Rakshit, D., Roy, S., \& Ranganathan, M. (2025).} Evolution of intimate partner violence impacts from cash transfers, food transfers, and behaviour change communication: Mixed-method experimental evidence from a nine-year post-programme follow-up in Bangladesh. \textit{Social Science \& Medicine, 371}. \url{https://doi.org/10.1016/j.socscimed.2025.117901}
+
+\item \textbf{Marambio, A., \& Navia, P. (2026).} Poverty, incivilities, media consumption and the perception of increased crime at the national, local and neighborhood levels: evidence from Chile in 2023. \textit{Crime, Law and Social Change, 84}(1). \url{https://doi.org/10.1007/s10611-026-10283-4}
+
+\item \textbf{Marcillo-Yepez, E., Useche, P., Mullally, C., Kropp, J., \& Reimão, M. E. (2026).} Falling trade barriers and rising crime? Evidence from Colombia. \textit{American Journal of Agricultural Economics}. \url{https://doi.org/10.1002/ajae.70070}
+
+\item \textbf{Merton, R. K. (1938).} Social structure and anomie. \textit{American Sociological Review, 3}(5), 672--682.
+
+\item \textbf{Naqbi, S. A. A., Nobanee, H., \& Ellili, N. O. D. (2026).} Financial crime vulnerability under economic and digital transformation: The role of growth, governance, and institutional capacity across 52 countries. \textit{Journal of Economic Criminology, 13}. \url{https://doi.org/10.1016/j.jeconc.2026.100237}
+
+\item \textbf{Riveros-Gavilanes, J. M., Riveros-Gavilanes, J. A., Hassan, S. M., \& Oduniyi, O. S. (2026).} What do we see from inequality and violence? Evidence from a global RDD approach. \textit{Social Indicators Research, 182}(1). \url{https://doi.org/10.1007/s11205-025-03777-6}
+
+\item \textbf{Rowett, H., Deliege, A., Rabhi, C., Fares, N., Corball, L., Lievens, T., \& Kekana, L. (2026).} The cost of violence against children in Tunisia. \textit{Child Protection and Practice, 8}. \url{https://doi.org/10.1016/j.chipro.2026.100279}
+
+\item \textbf{Sivakumar, T., Raveendran, T., Jayathilaka, R., Wickramaarachchi, C., \& Jayasuriya, N. (2026).} Economic growth, poverty and female employment on crime rates at global level. \textit{Crime, Law and Social Change, 84}(1). \url{https://doi.org/10.1007/s10611-025-10253-2}
+
+\item \textbf{Songsrirote, N. (2026).} Divergent drivers of crime in Asia: A comparative panel analysis of institutional and socioeconomic factors. \textit{Humanities and Social Sciences Communications, 13}(1). \url{https://doi.org/10.1057/s41599-026-06718-x}
+
+\item \textbf{Williams, A., Wamue-Ngare, G., Malelu-Gitau, A., Heise, L., Glass, N., Edeh, C., \ldots\ Decker, M. R. (2025).} A systematic review of microfinance interventions and violence against women: results from low- and middle-income contexts. \textit{BMJ Global Health, 10}(4). \url{https://doi.org/10.1136/bmjgh-2024-016851}
+
+\item \textbf{Zea-Montesinos, C. C., Pacovilca-Alejo, O. V., Zagaceta-Guevara, Z., Córdova-Delgado, M., Guevara-Saravia, M. A., Flores-Martínez, J. M., Quispe-Ilanzo, M. P., \& Oyola-García, A. E. (2025).} Homicide mortality in Peru: Analysis of socio-geographic inequality and its social determinants. \textit{Revista Habanera de Ciencias Médicas, 24}.
+
+\end{itemize}
+
+\end{document}
